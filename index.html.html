@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mata Ji ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-105vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Main Container & Pages */
+        .page {
+            display: none;
+            width: 92%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Page 1: Cake & Greeting */
+        .cake-img {https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/3540f256-05b7-4fd3-8de6-0064ee667785.jpg
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #ff6b6b;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+
+        .auto-greet {
+            font-size: 1.1rem;
+            color: #2d3436;
+            min-height: 60px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 75, 43, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 75, 43, 0.5);
+        }
+
+        /* Page 2: Cake Cutting & Photos */
+        .cake-cut-box {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 18px;
+            border: 2px dashed #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .cake-emoji {
+            font-size: 4.5rem;
+            transition: transform 0.5s ease;
+            display: inline-block;
+        }
+
+        .cut-btn {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08);
+        }
+
+        /* Page 3: Terminal / Code Style Greetings */
+        .terminal {
+            background: #1e1e2e;
+            color: #a6e3a1;
+            font-family: 'Fira Code', monospace;
+            text-align: left;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #313244;
+            padding-bottom: 10px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #f38ba8; }
+        .yellow { background: #f9e2af; }
+        .green { background: #a6e3a1; }
+
+        .code-keyword { color: #cba6f7; }
+        .code-string { color: #f9e2af; }
+        .code-comment { color: #6c7086; }
+
+        .final-wish {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(243, 139, 168, 0.15);
+            border-left: 4px solid #f38ba8;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            border-radius: 0 10px 10px 0;
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Music Control Floating Icon */
+        .music-badge {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music (Poore time chalta rahega) -->
+    <audio id="bgMusic" loop>
+        <source src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/WhatsApp%20Audio%202026-12-11%20at%209.26.59%20PM.mp4" type="audio/mpeg">
+    </audio>
+
+    <div class="music-badge" onclick="toggleMusic()" id="musicStatus">🔇 Music Off</div>
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- PAGE 1: Cake Image & Automatic Greetings -->
+    <div class="page active" id="page1">
+        <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/3540f256-05b7-4fd3-8de6-0064ee667785.jpg" alt="Meri Maa Cake" class="cake-img">
+        <h1>Happy Birthday Mata Ji! ❤️</h1>
+        <div class="auto-greet" id="typewriterText"></div>
+        <button class="btn" onclick="startCelebration()">Click Karein Aage Badhne Ke Liye 🎁</button>
+    </div>
+
+    <!-- PAGE 2: Cake Cutting & Our Memories -->
+    <div class="page" id="page2">
+        <h1>Chalo Cake Kaatein! 🎂</h1>
+        
+        <div class="cake-cut-box">
+            <div class="cake-emoji" id="cakeIcon">🎂</div>
+            <p id="cakeMsg" style="margin-top: 8px; font-weight: 600;">Knife par click karke cake kaatein!</p>
+            <button class="cut-btn" onclick="cutCake()" id="cutBtn">🔪 Cut The Cake</button>
+        </div>
+
+        <h3 style="color: #d63031; margin-bottom: 8px;">Hamari Pyari Yaadein 📸</h3>
+        <div class="gallery">
+            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/56582c85-79f3-4d17-a7cf-9959fe656581.jpg" alt="Photo 1">
+            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/d5dd5ff6-8e37-408d-838a-7b8f14ec9357.jpg" alt="Photo 2">
+            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/d6047b04-98f4-4ec8-9f80-a564f6b995cd.jpg" alt="Photo 3">
+        </div>
+
+        <button class="btn" onclick="goToPage3()">Ek Special Message Code Mein 💻</button>
+    </div>
+
+    <!-- PAGE 3: Coding Style Heartfelt Wishes -->
+    <div class="page" id="page3">
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span style="color: #cdd6f4; font-size: 0.8rem; margin-left: 5px;">Meri_Maa_Life.js</span>
+            </div>
+            
+            <div id="codeOutput"></div>
+
+            <div class="final-wish" id="finalWishBox">
+                ❤️ "Aap hamesha khush raho, healthy raho, aur hope aap mujhe aise hi belan dikha ke pareshan karti raho! 😄<br><br>
+                <strong>I Love You Mata Ji!</strong>" ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicStatus = document.getElementById('musicStatus');
+        let isPlaying = false;
+
+        // Floating Hearts Generator
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const emojis = ['❤️', '💖', '🎂', '✨', '🌸'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 500);
+        }
+        createHearts();
+
+        // Page 1 Automatic Typing Greeting
+        const p1Message = "Duniya ki sabse pyari aur best Maa ko janamdin ki dher saari shubhkamnayein! Aapki daant aur aapka pyaar dono mere liye anmol hain...";
+        let idx = 0;
+        function typePage1() {
+            if (idx < p1Message.length) {
+                document.getElementById('typewriterText').innerHTML += p1Message.charAt(idx);
+                idx++;
+                setTimeout(typePage1, 45);
+            }
+        }
+        window.onload = typePage1;
+
+        // Play/Pause Music
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicStatus.innerText = "🔇 Music Off";
+            } else {
+                music.play();
+                musicStatus.innerText = "🎵 Music Playing";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Go to Page 2 & Auto Start Music
+        function startCelebration() {
+            music.play().then(() => {
+                isPlaying = true;
+                musicStatus.innerText = "🎵 Music Playing";
+            }).catch(() => {
+                console.log("User interaction needed for audio");
+            });
+
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+
+        // Cake Cutting Effect
+        function cutCake() {
+            document.getElementById('cakeIcon').innerText = "🍰🎉";
+            document.getElementById('cakeIcon').style.transform = "scale(1.2)";
+            document.getElementById('cakeMsg').innerHTML = "Yayy! Happy Birthday Mata Ji! 🥳🍰";
+            document.getElementById('cutBtn').style.display = "none";
+        }
+
+        // Go to Page 3 & Run Live Code Animation
+        function goToPage3() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+            runCodeAnimation();
+        }
+
+        const codeLines = [
+            `<span class="code-comment">// Defining the most important person in my life</span>`,
+            `<span class="code-keyword">const</span> maa = {`,
+            `  role: <span class="code-string">"My Lifeline & My World ❤️"</span>,`,
+            `  superpower: <span class="code-string">"Belan + Bina bole sab samajh jana"</span>,`,
+            `  strength: <span class="code-string">"My Biggest Support System"</span>,`,
+            `  heartbeat: <span class="code-string">"Meri Har Khushi Ki Wajah"</span>,`,
+            `  status: <span class="code-string">"Queen of Our Home 👑"</span>`,
+            `};`,
+            `<br><span class="code-keyword">while</span> (life.isRunning) {`,
+            `  respect(maa);`,
+            `  love(maa, Infinity);`,
+            `}`
+        ];
+
+        function runCodeAnimation() {
+            const output = document.getElementById('codeOutput');
+            output.innerHTML = "";
+            let lineIdx = 0;
+
+            function printLine() {
+                if (lineIdx < codeLines.length) {
+                    output.innerHTML += codeLines[lineIdx] + "<br>";
+                    lineIdx++;
+                    setTimeout(printLine, 450);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById('finalWishBox').style.display = "block";
+                    }, 500);
+                }
+            }
+            printLine();
+        }
+    </script>
+</body>
+</html>
