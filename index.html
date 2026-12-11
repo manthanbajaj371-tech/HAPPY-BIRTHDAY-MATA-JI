@@ -74,7 +74,7 @@
         }
 
         /* Page 1: Cake & Greeting */
-        .cake-img {https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/3540f256-05b7-4fd3-8de6-0064ee667785.jpg
+        .cake-img {
             width: 220px;
             height: 220px;
             object-fit: cover;
@@ -234,9 +234,9 @@
 </head>
 <body>
 
-    <!-- Background Music (Poore time chalta rahega) -->
+    <!-- Background Music -->
     <audio id="bgMusic" loop>
-        <"https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/WhatsApp%20Audio%202026-12-11%20at%209.52.46%20PM.mp4">
+        <source src="WhatsApp%20Audio%202026-12-11%20at%209.52.46%20PM.mp4" type="audio/mp4">
     </audio>
 
     <div class="music-badge" onclick="toggleMusic()" id="musicStatus">🔇 Music Off</div>
@@ -244,7 +244,7 @@
 
     <!-- PAGE 1: Cake Image & Automatic Greetings -->
     <div class="page active" id="page1">
-        <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/3540f256-05b7-4fd3-8de6-0064ee667785.jpg" alt="Meri Maa Cake" class="cake-img">
+        <img src="3540f256-05b7-4fd3-8de6-0064ee667785.jpg" alt="Meri Maa Cake" class="cake-img">
         <h1>Happy Birthday Mata Ji! ❤️</h1>
         <div class="auto-greet" id="typewriterText"></div>
         <button class="btn" onclick="startCelebration()">Click Karein Aage Badhne Ke Liye 🎁</button>
@@ -262,9 +262,9 @@
 
         <h3 style="color: #d63031; margin-bottom: 8px;">Hamari Pyari Yaadein 📸</h3>
         <div class="gallery">
-            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/56582c85-79f3-4d17-a7cf-9959fe656581.jpg" alt="Photo 1">
-            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/d5dd5ff6-8e37-408d-838a-7b8f14ec9357.jpg" alt="Photo 2">
-            <img src="https://github.com/manthanbajaj371-tech/HAPPY-BIRTHDAY-MATA-JI/blob/main/d6047b04-98f4-4ec8-9f80-a564f6b995cd.jpg" alt="Photo 3">
+            <img src="56582c85-79f3-4d17-a7cf-9959fe656581.jpg" alt="Photo 1">
+            <img src="d5dd5ff6-8e37-408d-838a-7b8f14ec9357.jpg" alt="Photo 2">
+            <img src="d6047b04-98f4-4ec8-9f80-a564f6b995cd.jpg" alt="Photo 3">
         </div>
 
         <button class="btn" onclick="goToPage3()">Ek Special Message Code Mein 💻</button>
@@ -339,8 +339,8 @@
             music.play().then(() => {
                 isPlaying = true;
                 musicStatus.innerText = "🎵 Music Playing";
-            }).catch(() => {
-                console.log("User interaction needed for audio");
+            }).catch((err) => {
+                console.log("Audio play issue:", err);
             });
 
             document.getElementById('page1').classList.remove('active');
